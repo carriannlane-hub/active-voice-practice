@@ -7,7 +7,9 @@ frame during class and on its own in a browser.
 - Owner: Carriann Lane, Write Words Inc / Sentient Learning. GitHub `carriannlane-hub`.
 - Repo: `carriannlane-hub/active-voice-practice`, branch `main`.
 - Local clone: `C:\Users\carri\dev\active-voice-practice`. Keep it outside OneDrive.
-- Live: https://active-voice-practice.vercel.app (Vercel project `active-voice-practice`, account `director-2244`)
+- Live: https://activevoice.sentient-learning.com (custom domain since 2026-11-30). The Vercel address
+  https://active-voice-practice.vercel.app serves the same site. Vercel project `active-voice-practice`, account
+  `director-2244`.
 
 ## How Carriann works
 
@@ -135,6 +137,15 @@ npx vite build
 - **Speech:** a browser Speak button was built and removed. Microphone access fails inside the Adobe Connect
   frame. Device dictation into the text box is the supported route.
 
+## The custom domain
+
+- `activevoice.sentient-learning.com` is attached to the Vercel project. DNS for `sentient-learning.com` is at
+  Cloudflare: an A record `activevoice` to `76.76.21.21`, set to DNS only. Keep it DNS only so the site stays
+  open; Cloudflare Access rules act on proxied names.
+- If the certificate lags after a DNS change, run `npx vercel certs issue activevoice.sentient-learning.com`.
+- DNS for `carriannlane.com` is at WordPress.com.
+- The Claude Console spend limit is $20 a month, set by Carriann.
+
 ## Things that will trip you
 
 - **The browser pane is shared.** Carriann sometimes drives it while you test. Open a background tab on
@@ -150,9 +161,5 @@ npx vite build
 ## Open items
 
 - A dictation and voice-control pass on Carriann's machine.
-- A custom domain. `sentient-learning.com` and `carriannlane.com` are in her Vercel account with DNS at
-  Cloudflare. Plan: add the subdomain in Vercel, then a CNAME to `cname.vercel-dns.com` set to DNS only, and
-  check Cloudflare Zero Trust for a wildcard Access rule.
 - One line in the course materials saying learner rewrites go to Anthropic's API for grading.
 - A screen-reader pass and a touch pass on a phone.
-- A monthly spend limit on the Default workspace in the Claude Console.
